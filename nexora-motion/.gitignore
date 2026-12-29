@@ -1,0 +1,5 @@
+node_modules/
+dist/
+artifacts/*
+!artifacts/nexora-25s.mp4
+.DS_Store

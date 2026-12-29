@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o7LjutyB9Zql4YwfjhGXhlzXbxNwoJcp3Y7fq/ToL+U=' 'sha256-qGftvPsCk3Cu7HIj3WGAtWC2IfvjvGTGWE+wNp0be84=' 'sha256-xUHvBjJ4hahBW8qN9gceFBibSFUzbe9PNttUvehITzY=' 'sha256-PRvqN0qxtwPMXEEFNY7sY8RGXv3Fc5MdwRbjSgoZDBs=' 'sha256-tbs2BmH0ePD/b/oRUA2M5eK2qvb3KII3zco6rJVIA1o=' 'sha256-y0GoUNQ/sjBoXWpAD+HnDL0BDZa2nsvQppqV98f9LKw=' 'sha256-LvUPJlCiu2F9RxJZ7vAXn1G8rgIfu0zFfRJZnY6uHBU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://lyfhdyhxqrgvdoongyfx.supabase.co wss://lyfhdyhxqrgvdoongyfx.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-asQf4890kZkxg66fToCLGIcjJQGsjHO5xZgDj374QGM=' 'sha256-qGftvPsCk3Cu7HIj3WGAtWC2IfvjvGTGWE+wNp0be84=' 'sha256-xUHvBjJ4hahBW8qN9gceFBibSFUzbe9PNttUvehITzY=' 'sha256-PRvqN0qxtwPMXEEFNY7sY8RGXv3Fc5MdwRbjSgoZDBs=' 'sha256-tbs2BmH0ePD/b/oRUA2M5eK2qvb3KII3zco6rJVIA1o=' 'sha256-y0GoUNQ/sjBoXWpAD+HnDL0BDZa2nsvQppqV98f9LKw=' 'sha256-5XIcpsCQeVV1seF79sh4Wsc/fv9+oVNUfc/yMebLTTc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://lyfhdyhxqrgvdoongyfx.supabase.co wss://lyfhdyhxqrgvdoongyfx.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23ffc400%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-size%3D%2742%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20fill%3D%27%23000%27%3ES%3C/text%3E%3C/svg%3E">
@@ -455,7 +455,7 @@ async function adminPage(user){
   m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t,user));
   app.innerHTML='<div id="pane"></div>';
   if(DEMO&&tab!=='dash'){$('#pane').innerHTML='<div class="card"><h2>وضع التجربة</h2>ده عرض ببيانات وهمية للرئيسية بس. باقي الصفحات بتشتغل في النسخة الحقيقية بعد تسجيل الدخول.</div>';return}
-  Promise.resolve().then(()=>({dash:dashTab,students:studentsTab,sessions:sessionsTab,points:pointsTab,ledger:ledgerTab,admins:adminsTab,account:accountTab})[tab](user)).catch(e=>{
+  Promise.resolve().then(()=>({dash:dashTab,students:studentsTab,sessions:sessionsTab,points:pointsTab,ledger:ledgerTab,admins:adminsTab,account:accountTab})[tab](user)).then(()=>{if(!DEMO&&tab==='dash'&&window.playMouseJs)window.playMouseJs()}).catch(e=>{
     console.error(e); $('#pane').innerHTML='<div class="card"><h2>حصلت مشكلة</h2><div>الصفحة ما اتحمّلتش. اتأكد من النت وجرّب تاني.</div><br><button id="retry">إعادة المحاولة</button></div>'; $('#retry').onclick=()=>adminPage(user)});
 }
 const newCode=()=>'SYS-'+Array.from(crypto.getRandomValues(new Uint8Array(10))).map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
@@ -947,7 +947,7 @@ async function boot(){
 }
 boot();
 </script>
-<script>/*!
+<script>window.playMouseJs=function(){/*!
  * mouse.js: 18 cursors redraw your page when a visitor opens it.
  * An animation, not AI. Your page is already finished: this hides it, draws it again, then removes itself.
  * By Steven Tawfik (steventawfik.com). MIT licence. Idea of the effect: "Swarm" by Joel Califa. Written from scratch.
@@ -1177,6 +1177,6 @@ boot();
   const soon = () => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => requestAnimationFrame(begin));
   if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
 })();
-</script>
+};</script>
 </body>
 </html>
